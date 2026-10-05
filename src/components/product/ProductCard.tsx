@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { ShoppingBag } from 'lucide-react';
 import { toast } from 'sonner';
 import { ProductMedia } from '@/components/art/ProductMedia';
+import { seedBurst, Tilt } from '@/components/ui/Motion';
 import { Price } from '@/components/ui/Price';
 import { Stars } from '@/components/ui/Stars';
 import { cn } from '@/lib/format';
@@ -30,6 +31,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className="group flex flex-col"
     >
+      <Tilt className="rounded-[28px]">
       <Link href={`/product/${product.slug}`} className="relative block overflow-hidden rounded-[28px] bg-sand shadow-soft ring-1 ring-line/60">
         <div className="aspect-[4/5] transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
           <ProductMedia product={product} width={600} priority={priority} />
@@ -51,6 +53,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
         )}
         <WishlistButton slug={product.slug} name={product.name} className="absolute top-3.5 right-3.5" />
       </Link>
+      </Tilt>
 
       <div className="flex flex-1 flex-col px-1 pt-4">
         <div className="flex items-center gap-2 text-xs text-muted">
@@ -83,16 +86,17 @@ export function ProductCard({ product, priority }: { product: Product; priority?
           </div>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
           <Price price={variant.price} mrp={variant.mrp} />
           <button
             type="button"
             disabled={!variant.inStock}
-            onClick={() => {
+            onClick={(e) => {
+              seedBurst(e.currentTarget);
               add(product, variant);
               toast.success(`${product.name} (${variant.label}) added to your bag`);
             }}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-maroon px-4 text-[13px] font-medium text-cream shadow-soft transition hover:bg-maroon-deep hover:shadow-lift active:scale-95 disabled:bg-muted/40"
+            className="btn-shine relative inline-flex h-10 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-maroon px-4 text-[13px] font-medium text-cream shadow-soft transition hover:bg-maroon-deep hover:shadow-lift active:scale-95 disabled:bg-muted/40 sm:w-auto"
           >
             <ShoppingBag className="h-4 w-4" />
             {variant.inStock ? 'Add to Cart' : 'Sold out'}

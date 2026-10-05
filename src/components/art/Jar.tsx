@@ -90,7 +90,7 @@ function Label({ art, name, g }: { art: JarArt; name: string; g: Geometry }) {
         </>
       )}
       <text x={cx} y={y + h * 0.42} textAnchor="middle" fontFamily="Rasa, 'Noto Serif Gujarati', serif" fontWeight="700" fontSize="17" fill={art.labelInk}>
-        મીઠુડી
+        Mother Hand
       </text>
       <text x={cx} y={y + h * 0.58} textAnchor="middle" fontFamily="Rasa, 'Noto Serif Gujarati', serif" fontWeight="500" fontSize="8.5" fill={art.labelInk} opacity="0.85">
         મુખવાસ
@@ -232,7 +232,7 @@ function GiftBox({ art, name, seed, uid }: { art: JarArt; name: string; seed: st
       <circle cx="100" cy="99" r="6" fill={`url(#gold-${uid})`} />
       <circle cx="58" cy="186" r="22" fill="none" stroke="#C9A66B" strokeWidth="0.9" />
       <text x="58" y="191" textAnchor="middle" fontFamily="Rasa, serif" fontWeight="700" fontSize="15" fill={art.labelInk}>
-        મીઠુડી
+        Mother Hand
       </text>
       <text x="142" y="190" textAnchor="middle" fontFamily="Outfit, sans-serif" fontSize="5.6" letterSpacing="1.2" fill={art.labelInk}>
         {labelName(name).toUpperCase()}

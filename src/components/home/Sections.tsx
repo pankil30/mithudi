@@ -9,6 +9,7 @@ import { ProductMedia } from '@/components/art/ProductMedia';
 import { ProductScene, TableScene } from '@/components/art/Scene';
 import { ProductCard, ProductCardSkeleton } from '@/components/product/ProductCard';
 import { ButtonLink } from '@/components/ui/Button';
+import { CountUp, FloatingSpices, SplitText, Tilt, trackPointer } from '@/components/ui/Motion';
 import { Reveal } from '@/components/ui/Reveal';
 import { Ornament, SectionHeading } from '@/components/ui/SectionHeading';
 import { Stars } from '@/components/ui/Stars';
@@ -32,8 +33,8 @@ export function PromiseStrip() {
     <section className="border-y border-line bg-cream-deep/60">
       <div className="container-x grid grid-cols-2 gap-y-6 py-8 lg:grid-cols-4">
         {items.map(({ icon: Icon, title, text }, i) => (
-          <Reveal key={title} delay={i * 0.08} className="flex items-center gap-3.5 sm:justify-center">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-saffron-deep ring-1 ring-line">
+          <Reveal key={title} delay={i * 0.08} className="group flex items-center gap-3.5 sm:justify-center">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-saffron-deep ring-1 ring-line transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-12">
               <Icon className="h-5 w-5" strokeWidth={1.6} />
             </span>
             <span>
@@ -67,6 +68,7 @@ export function Collections() {
           const big = i === 0;
           return (
             <Reveal key={c.slug} delay={i * 0.08} className={cn(c.span, big && 'col-span-2 row-span-2')}>
+              <Tilt max={big ? 3 : 6} className="h-full rounded-[28px]">
               <Link href={`/shop?category=${c.slug}`} className="group relative block h-full overflow-hidden rounded-[28px] shadow-soft ring-1 ring-line/60">
                 <div className="absolute inset-0 transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]">
                   <ProductScene art={p.art} name={p.name} seed={`${p.slug}-collection`} className="h-full w-full" />
@@ -82,6 +84,7 @@ export function Collections() {
                   </span>
                 </div>
               </Link>
+              </Tilt>
             </Reveal>
           );
         })}
@@ -103,7 +106,7 @@ export function BestSellers() {
             View all mukhvas <ArrowRight className="h-4 w-4" />
           </ButtonLink>
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 min-[460px]:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
           {isLoading ? Array.from({ length: 4 }, (_, i) => <ProductCardSkeleton key={i} />) : data?.slice(0, 4).map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       </div>
@@ -121,16 +124,18 @@ export function StoryTeaser() {
         <div className="aspect-[4/5] overflow-hidden rounded-[36px] shadow-lift sm:aspect-[5/5]">
           <TableScene jars={story} width={900} height={1000} xStart={0.3} xSpan={0.4} tableRatio={0.7} jarScale={0.9} className="h-full w-full" />
         </div>
-        <div className="absolute -right-3 -bottom-6 max-w-[220px] rounded-3xl bg-cream p-5 shadow-lift ring-1 ring-line sm:-right-8">
+        <div className="absolute -right-3 -bottom-6 max-w-[220px] animate-float rounded-3xl bg-cream p-5 shadow-lift ring-1 ring-line sm:-right-8">
           <p className="brand-gu text-2xl font-bold text-maroon" lang="gu">
-            મીઠુડી
+            Mother Hand
           </p>
           <p className="mt-1 text-xs leading-relaxed text-muted">An affectionate Gujarati word for someone sweet — the way Ba greeted every guest at her door.</p>
         </div>
       </Reveal>
       <Reveal delay={0.1}>
         <p className="eyebrow">Our Story</p>
-        <h2 className="mt-3 text-4xl leading-[1.05] font-medium sm:text-5xl">From Ba’s brass dani to your dining table</h2>
+        <h2 className="mt-3 text-4xl leading-[1.05] font-medium sm:text-5xl">
+          <SplitText text="From Ba’s brass dani to your dining table" />
+        </h2>
         <Ornament className="mt-5" />
         <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-muted sm:text-base">
           <p>
@@ -139,7 +144,7 @@ export function StoryTeaser() {
           </p>
           <p>
             <span className="brand-gu font-semibold text-maroon" lang="gu">
-              મીઠુડી મુખવાસ
+              Mother Hand મુખવાસ
             </span>{' '}
             keeps those recipes exactly as they were — small batches, honest ingredients, no shortcuts — and packs them in glass jars as beautiful as the ritual deserves.
           </p>
@@ -151,7 +156,9 @@ export function StoryTeaser() {
             ['0', 'Supari or tobacco'],
           ].map(([n, l]) => (
             <div key={l}>
-              <dt className="font-serif text-4xl text-maroon">{n}</dt>
+              <dt className="font-serif text-4xl text-maroon">
+                <CountUp value={n} />
+              </dt>
               <dd className="mt-1 text-xs text-muted">{l}</dd>
             </div>
           ))}
@@ -175,18 +182,26 @@ export function Ritual() {
   return (
     <section className="relative overflow-hidden bg-maroon py-20 text-cream sm:py-28">
       <div className="grain absolute inset-0 opacity-40" />
-      <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-saffron/15 blur-3xl" />
+      <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 animate-glow rounded-full bg-saffron/15 blur-3xl" />
+      <FloatingSpices seed="ritual" count={16} tone="gold" />
       <div className="container-x relative">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] font-medium tracking-[0.28em] text-gold uppercase">The Mithudi way</p>
-          <h2 className="mt-3 text-4xl leading-[1.05] font-medium text-cream sm:text-5xl">Made slowly, the way it should be</h2>
+          <h2 className="mt-3 text-4xl leading-[1.05] font-medium text-cream sm:text-5xl">
+            <SplitText text="Made slowly, the way it should be" />
+          </h2>
           <Ornament className="mx-auto mt-5" />
         </Reveal>
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, text }, i) => (
-            <Reveal key={title} delay={i * 0.12} className="rounded-[28px] bg-white/[0.04] p-8 ring-1 ring-white/10 backdrop-blur">
-              <span className="font-serif text-6xl text-gold/40">0{i + 1}</span>
-              <Icon className="mt-4 h-6 w-6 text-saffron" strokeWidth={1.5} />
+            <Reveal
+              key={title}
+              delay={i * 0.12}
+              onMouseMove={trackPointer}
+              className="spotlight group relative rounded-[28px] bg-white/[0.04] p-8 ring-1 ring-white/10 backdrop-blur transition-[translate] duration-500 ease-out hover:-translate-y-1.5"
+            >
+              <span className="block font-serif text-6xl text-gold/40 transition-colors duration-500 group-hover:text-gold/80">0{i + 1}</span>
+              <Icon className="mt-4 h-6 w-6 text-saffron transition-transform duration-500 ease-out group-hover:scale-125 group-hover:-rotate-12" strokeWidth={1.5} />
               <h3 className="mt-4 text-3xl text-cream">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-cream/70">{text}</p>
             </Reveal>
@@ -221,10 +236,14 @@ export function GiftingBanner() {
         <div className="relative flex h-80 items-end justify-center gap-2 sm:h-[420px]">
           <div className="absolute inset-x-10 bottom-10 h-10 rounded-[50%] bg-maroon/15 blur-2xl" />
           <motion.div initial={{ y: 30, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1 }} className="relative -mr-8 w-44 sm:w-60">
-            <JarSvg art={box.art} name={box.name} className="w-full drop-shadow-xl" />
+            <div className="animate-float">
+              <JarSvg art={box.art} name={box.name} className="w-full drop-shadow-xl" />
+            </div>
           </motion.div>
           <motion.div initial={{ y: 50, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.15 }} className="relative mb-8 w-52 sm:w-72">
-            <JarSvg art={hamper.art} name={hamper.name} className="w-full drop-shadow-2xl" />
+            <div className="animate-float [animation-delay:-3s]">
+              <JarSvg art={hamper.art} name={hamper.name} className="w-full drop-shadow-2xl" />
+            </div>
           </motion.div>
         </div>
       </Reveal>
@@ -252,7 +271,7 @@ export function Reviews() {
       <div className="container-x">
         <SectionHeading eyebrow="Kind words" title="From our family’s tables" />
         <div className="relative mx-auto mt-12 max-w-3xl">
-          <Quote className="mx-auto h-10 w-10 text-gold/50" />
+          <Quote className="mx-auto h-10 w-10 animate-float text-gold/50" />
           <div className="relative mt-4 min-h-[230px] sm:min-h-[200px]" aria-live="polite">
             <AnimatePresence mode="wait">
               <motion.figure

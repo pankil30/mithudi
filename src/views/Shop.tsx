@@ -181,7 +181,7 @@ export default function Shop() {
             </div>
           </div>
 
-          <div className={cn('grid grid-cols-1 gap-x-6 gap-y-12 transition-opacity min-[460px]:grid-cols-2 xl:grid-cols-3', isFetching && !isLoading && 'opacity-60')}>
+          <div className={cn('grid grid-cols-2 gap-x-6 gap-y-12 transition-opacity xl:grid-cols-3', isFetching && !isLoading && 'opacity-60')}>
             {isLoading
               ? Array.from({ length: 6 }, (_, i) => <ProductCardSkeleton key={i} />)
               : products?.map((p, i) => <ProductCard key={p.id} product={p} priority={i < 3} />)}

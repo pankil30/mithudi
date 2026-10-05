@@ -13,7 +13,7 @@ export function WhatsAppButton() {
   const lifted = pathname.startsWith('/product/');
   return (
     <motion.a
-      href={whatsappLink('Hi! I have a question about મીઠુડી મુખવાસ.')}
+      href={whatsappLink('Hi! I have a question about Mother Hand મુખવાસ.')}
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with us on WhatsApp"

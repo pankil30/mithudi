@@ -1,8 +1,11 @@
-import type { PaymentParams } from './types';
+import type { PaymentParams } from "./types";
 
 declare global {
   interface Window {
-    Razorpay?: new (options: Record<string, unknown>) => { open(): void; on(event: string, cb: (r: any) => void): void };
+    Razorpay?: new (options: Record<string, unknown>) => {
+      open(): void;
+      on(event: string, cb: (r: any) => void): void;
+    };
   }
 }
 
@@ -11,12 +14,16 @@ let loader: Promise<void> | null = null;
 function loadCheckout() {
   if (window.Razorpay) return Promise.resolve();
   loader ??= new Promise<void>((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    const s = document.createElement("script");
+    s.src = "https://checkout.razorpay.com/v1/checkout.js";
     s.onload = () => resolve();
     s.onerror = () => {
       loader = null;
-      reject(new Error('Could not load Razorpay. Check your connection and try again.'));
+      reject(
+        new Error(
+          "Could not load Razorpay. Check your connection and try again.",
+        ),
+      );
     };
     document.body.appendChild(s);
   });
@@ -30,7 +37,10 @@ export interface RazorpaySuccess {
 }
 
 /** Opens Razorpay Checkout. Resolves on success, resolves `null` if the customer closes it, rejects on failure. */
-export async function openRazorpay(p: PaymentParams, orderNumber: string): Promise<RazorpaySuccess | null> {
+export async function openRazorpay(
+  p: PaymentParams,
+  orderNumber: string,
+): Promise<RazorpaySuccess | null> {
   await loadCheckout();
   return new Promise((resolve, reject) => {
     const rzp = new window.Razorpay!({
@@ -38,15 +48,19 @@ export async function openRazorpay(p: PaymentParams, orderNumber: string): Promi
       amount: p.amount,
       currency: p.currency,
       order_id: p.razorpayOrderId,
-      name: 'મીઠુડી મુખવાસ',
+      name: "Mother Hand મુખવાસ",
       description: `Order ${orderNumber}`,
       prefill: { name: p.name, email: p.email, contact: p.phone },
       notes: { orderNumber },
-      theme: { color: '#5C2C2C' },
+      theme: { color: "#5C2C2C" },
       handler: (r: RazorpaySuccess) => resolve(r),
       modal: { ondismiss: () => resolve(null), confirm_close: true },
     });
-    rzp.on('payment.failed', (r: any) => reject(new Error(r?.error?.description || 'Payment failed. Please try again.')));
+    rzp.on("payment.failed", (r: any) =>
+      reject(
+        new Error(r?.error?.description || "Payment failed. Please try again."),
+      ),
+    );
     rzp.open();
   });
 }

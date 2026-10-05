@@ -31,7 +31,7 @@ export default async function JournalPostPage({ params }: Props) {
           headline: post.title,
           datePublished: post.date,
           description: post.excerpt,
-          publisher: { '@type': 'Organization', name: 'મીઠુડી મુખવાસ' },
+          publisher: { '@type': 'Organization', name: 'Mother Hand મુખવાસ' },
           mainEntityOfPage: `${siteUrl}/journal/${post.slug}`,
         }}
       />

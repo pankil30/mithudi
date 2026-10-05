@@ -3,6 +3,7 @@
 import { useId, useMemo, type ReactElement } from 'react';
 import type { JarArt } from '@/lib/types';
 import { hashString, rng, shade } from './color';
+import { FallingBottle } from './FallingBottle';
 import { JarGroup } from './Jar';
 
 type PropKind = JarArt['props'][number];
@@ -151,15 +152,34 @@ function Backdrop({ w, h, tableY, wash, uid }: { w: number; h: number; tableY: n
   );
 }
 
-function JarOnTable({ art, name, seed, x, baseY, scale }: { art: JarArt; name: string; seed: string; x: number; baseY: number; scale: number }) {
+interface JarDrop {
+  play: boolean;
+  delay: number;
+  startRotate: number;
+  distance: number;
+  onImpact?: () => void;
+}
+
+function JarOnTable({ art, name, seed, x, baseY, scale, drop }: { art: JarArt; name: string; seed: string; x: number; baseY: number; scale: number; drop?: JarDrop }) {
   // Jar art is 200 × 260 with its base at y ≈ 246.
-  return (
-    <g>
-      <ellipse cx={x} cy={baseY + 2} rx={78 * scale} ry={11 * scale} fill="#2E1D19" opacity="0.28" filter="url(#soft-shadow)" />
-      <g transform={`translate(${x - 100 * scale} ${baseY - 246 * scale}) scale(${scale})`}>
-        <JarGroup art={art} name={name} seed={seed} />
-      </g>
+  const shadow = <ellipse cx={x} cy={baseY + 2} rx={78 * scale} ry={11 * scale} fill="#2E1D19" opacity="0.28" filter="url(#soft-shadow)" />;
+  const jar = (
+    <g transform={`translate(${x - 100 * scale} ${baseY - 246 * scale}) scale(${scale})`}>
+      <JarGroup art={art} name={name} seed={seed} />
     </g>
+  );
+  if (!drop) {
+    return (
+      <g>
+        {shadow}
+        {jar}
+      </g>
+    );
+  }
+  return (
+    <FallingBottle {...drop} shadow={shadow} burst={{ x, y: baseY, scale, colors: art.mix }}>
+      {jar}
+    </FallingBottle>
   );
 }
 
@@ -200,6 +220,16 @@ export interface SceneJar {
   seed: string;
 }
 
+/** Entrance where the jars fall onto the table. `jars` lines up with the scene's jars, left to right. */
+export interface SceneDrop {
+  play: boolean;
+  /** Fall distance as a fraction of the scene height. */
+  fall: number;
+  jars: { delay: number; startRotate: number }[];
+  /** Called each time a jar hits the table. */
+  onImpact?: () => void;
+}
+
 /** Wide multi-jar tablescape for the hero and editorial banners. */
 export function TableScene({
   jars,
@@ -211,6 +241,7 @@ export function TableScene({
   tableRatio = 0.64,
   jarScale = 1,
   align = 'xMidYMid',
+  drop,
 }: {
   jars: SceneJar[];
   className?: string;
@@ -222,6 +253,7 @@ export function TableScene({
   tableRatio?: number;
   jarScale?: number;
   align?: string;
+  drop?: SceneDrop;
 }) {
   const uid = useId().replace(/:/g, '');
   const tableY = height * tableRatio;
@@ -231,7 +263,9 @@ export function TableScene({
     const t = n === 1 ? 0.5 : i / (n - 1);
     const x = width * (xStart + t * xSpan);
     const middle = i === Math.floor(n / 2);
-    return { ...j, x, scale: (middle ? 1.55 : 1.2) * k, baseY: tableY + (middle ? 64 : 40) * k };
+    const d = drop?.jars[i];
+    const jarDrop = drop && d ? { ...d, play: drop.play, distance: height * drop.fall, onImpact: drop.onImpact } : undefined;
+    return { ...j, x, scale: (middle ? 1.55 : 1.2) * k, baseY: tableY + (middle ? 64 : 40) * k, drop: jarDrop };
   });
   const allProps = [...new Set(jars.flatMap((j) => j.art.props))];
   const props = useMemo(
@@ -255,7 +289,7 @@ export function TableScene({
           return <C key={`b${i}`} p={{ ...p, s: p.s * 1.3 }} />;
         })}
       {order.map((s) => (
-        <JarOnTable key={s.seed} art={s.art} name={s.name} seed={s.seed} x={s.x} baseY={s.baseY} scale={s.scale} />
+        <JarOnTable key={s.seed} art={s.art} name={s.name} seed={s.seed} x={s.x} baseY={s.baseY} scale={s.scale} drop={s.drop} />
       ))}
       {props
         .filter((p) => p.y >= tableY + 90)

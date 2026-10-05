@@ -28,7 +28,7 @@ export function Logo({ className, light, compact }: { className?: string; light?
         className={cn('brand-gu leading-none font-bold whitespace-nowrap', compact ? 'text-xl' : 'text-[22px] sm:text-2xl', light ? 'text-cream' : 'text-maroon')}
         lang="gu"
       >
-        મીઠુડી <span className={light ? 'text-gold-soft' : 'text-saffron-deep'}>મુખવાસ</span>
+        Mother Hand <span className={light ? 'text-gold-soft' : 'text-saffron-deep'}>મુખવાસ</span>
       </span>
     </span>
   );

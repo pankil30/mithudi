@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
+import { ScrollThread } from '@/components/ui/Motion';
 import { AnnouncementBar } from './AnnouncementBar';
 import { CartDrawer } from './CartDrawer';
 import { Footer } from './Footer';
@@ -21,6 +22,7 @@ export function StoreLayout({ children }: { children: ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-full focus:bg-maroon focus:px-4 focus:py-2 focus:text-cream">
         Skip to content
       </a>
+      <ScrollThread />
       <AnnouncementBar />
       <Header />
       <motion.main

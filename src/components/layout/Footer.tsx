@@ -87,7 +87,7 @@ export function Footer() {
       <div className="border-t border-cream/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-cream/50 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} <span className="brand-gu" lang="gu">મીઠુડી મુખવાસ</span>. Handmade in Gujarat with love.
+            © {new Date().getFullYear()} <span className="brand-gu" lang="gu">Mother Hand મુખવાસ</span>. Handmade in Gujarat with love.
           </p>
           <p className="flex items-center gap-3">
             <span>FSSAI Lic. No. — to be added</span>

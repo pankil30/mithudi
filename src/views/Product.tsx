@@ -12,6 +12,7 @@ import { ProductMedia } from '@/components/art/ProductMedia';
 import { ProductCard } from '@/components/product/ProductCard';
 import { WishlistButton } from '@/components/product/WishlistButton';
 import { Button } from '@/components/ui/Button';
+import { seedBurst } from '@/components/ui/Motion';
 import { Price } from '@/components/ui/Price';
 import { QtyStepper } from '@/components/ui/QtyStepper';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -245,7 +246,8 @@ export default function Product({ slug }: { slug: string }) {
   }
 
   const variant = product.variants.find((v) => v.sku === sku) ?? product.variants.find((v) => v.inStock) ?? product.variants[0];
-  const addToCart = () => {
+  const addToCart = (e: { currentTarget: Element }) => {
+    seedBurst(e.currentTarget);
     add(product, variant, qty);
     toast.success(`${product.name} (${variant.label}) added to your bag`);
   };

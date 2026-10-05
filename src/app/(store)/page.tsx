@@ -16,7 +16,7 @@ export default function HomePage() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'Organization',
-          name: 'મીઠુડી મુખવાસ',
+          name: 'Mother Hand મુખવાસ',
           url: siteUrl,
           logo: `${siteUrl}/favicon.svg`,
           sameAs: ['https://instagram.com'],

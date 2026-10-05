@@ -13,8 +13,8 @@ const base =
   'relative inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide transition-all duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 select-none';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-maroon text-cream shadow-soft hover:bg-maroon-deep hover:shadow-lift',
-  gold: 'bg-gold text-maroon-deep shadow-soft hover:bg-[#bf9a5c] hover:shadow-lift',
+  primary: 'btn-shine bg-maroon text-cream shadow-soft hover:bg-maroon-deep hover:shadow-lift',
+  gold: 'btn-shine bg-gold text-maroon-deep shadow-soft hover:bg-[#bf9a5c] hover:shadow-lift',
   outline: 'border border-maroon/25 text-maroon hover:border-maroon hover:bg-maroon hover:text-cream',
   ghost: 'text-maroon hover:bg-maroon/5',
   light: 'bg-cream text-maroon hover:bg-white shadow-soft',

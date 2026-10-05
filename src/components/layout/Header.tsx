@@ -197,7 +197,7 @@ export function Header() {
             </IconButton>
           </div>
 
-          <Link href="/" aria-label="મીઠુડી મુખવાસ home" className="shrink-0">
+          <Link href="/" aria-label="Mother Hand મુખવાસ home" className="shrink-0">
             <Logo compact={scrolled} />
           </Link>
 

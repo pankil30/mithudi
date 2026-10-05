@@ -3,6 +3,7 @@
 import { HandHeart, Leaf, Recycle, Sparkles } from 'lucide-react';
 import { TableScene } from '@/components/art/Scene';
 import { ButtonLink } from '@/components/ui/Button';
+import { SplitText, trackPointer } from '@/components/ui/Motion';
 import { PageHero } from '@/components/ui/PageHero';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -48,7 +49,7 @@ export default function About() {
         intro={
           <>
             <span className="brand-gu font-semibold text-maroon" lang="gu">
-              મીઠુડી
+              Mother Hand
             </span>{' '}
             is what our Ba called anyone she loved — sweet one. It felt like the only right name for the mukhvas she made for them.
           </>
@@ -67,7 +68,9 @@ export default function About() {
               <p className="eyebrow">
                 Chapter {i + 1} · {c.eyebrow}
               </p>
-              <h2 className="mt-3 text-4xl leading-[1.05] font-medium sm:text-5xl">{c.title}</h2>
+              <h2 className="mt-3 text-4xl leading-[1.05] font-medium sm:text-5xl">
+                <SplitText text={c.title} />
+              </h2>
               <p className="mt-6 text-[15px] leading-relaxed text-muted sm:text-lg">{c.text}</p>
             </Reveal>
           </section>
@@ -87,8 +90,13 @@ export default function About() {
               { icon: Sparkles, t: 'Freshness', d: 'Packed within the same week it is roasted, and sealed airtight in glass.' },
               { icon: Recycle, t: 'Keepsake packaging', d: 'Glass jars and keepsake boxes designed to be reused long after the last spoonful.' },
             ].map(({ icon: Icon, t, d }, i) => (
-              <Reveal key={t} delay={i * 0.08} className="rounded-[28px] bg-white/[0.04] p-7 ring-1 ring-white/10">
-                <Icon className="h-6 w-6 text-saffron" strokeWidth={1.5} />
+              <Reveal
+                key={t}
+                delay={i * 0.08}
+                onMouseMove={trackPointer}
+                className="spotlight group relative rounded-[28px] bg-white/[0.04] p-7 ring-1 ring-white/10 transition-[translate] duration-500 ease-out hover:-translate-y-1.5"
+              >
+                <Icon className="h-6 w-6 text-saffron transition-transform duration-500 ease-out group-hover:scale-125 group-hover:-rotate-12" strokeWidth={1.5} />
                 <h3 className="mt-5 text-3xl text-cream">{t}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-cream/70">{d}</p>
               </Reveal>
