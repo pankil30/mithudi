@@ -124,7 +124,7 @@ export function CartDrawer() {
                   <Button size="lg" className="mt-3 w-full" onClick={() => router.push('/checkout')}>
                     Checkout securely
                   </Button>
-                  <p className="text-center text-[11px] text-muted">Cash on Delivery · Sign in required at checkout</p>
+                  <p className="text-center text-[13px] text-muted">Cash on Delivery · Sign in required at checkout</p>
                 </div>
               </>
             )}

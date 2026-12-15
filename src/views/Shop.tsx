@@ -166,7 +166,7 @@ export default function Shop() {
             </p>
             <div className="flex items-center gap-2">
               <button onClick={() => setDrawer(true)} className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm ring-1 ring-line lg:hidden">
-                <SlidersHorizontal className="h-4 w-4" /> Filters {activeCount > 0 && <span className="rounded-full bg-maroon px-1.5 text-[10px] text-cream">{activeCount}</span>}
+                <SlidersHorizontal className="h-4 w-4" /> Filters {activeCount > 0 && <span className="rounded-full bg-maroon px-1.5 text-[12px] text-cream">{activeCount}</span>}
               </button>
               <label className="sr-only" htmlFor="sort">
                 Sort by

@@ -1,27 +1,45 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-cream: #fdf8f3;
-  --color-cream-deep: #f6ede3;
-  --color-sand: #efe2d3;
-  --color-saffron: #e8a87c;
-  --color-saffron-deep: #d98b57;
-  --color-maroon: #5c2c2c;
-  --color-maroon-deep: #3f1d1d;
-  --color-gold: #c9a66b;
-  --color-gold-soft: #e6d3ad;
-  --color-leaf: #8ba888;
-  --color-leaf-deep: #5f7d5c;
-  --color-ink: #2e1d19;
-  --color-muted: #7d6a64;
-  --color-line: #eadccd;
+  --color-cream: #ffffff;
+  --color-cream-deep: #f5f5f5;
+  --color-sand: #ebebeb;
+  --color-saffron: #d4d4d4;
+  --color-saffron-deep: #5a5a5a;
+  --color-maroon: #111111;
+  --color-maroon-deep: #000000;
+  --color-gold: #a3a3a3;
+  --color-gold-soft: #d9d9d9;
+  --color-leaf: #a3a3a3;
+  --color-leaf-deep: #525252;
+  --color-ink: #1a1a1a;
+  --color-muted: #6b6b6b;
+  --color-line: #e5e5e5;
 
-  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
-  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Rasa', 'Noto Serif Gujarati', 'Times New Roman', serif;
+  --font-sans: 'Rasa', 'Noto Serif Gujarati', 'Times New Roman', serif;
   --font-gujarati: 'Rasa', 'Noto Serif Gujarati', serif;
 
-  --shadow-soft: 0 1px 2px rgb(92 44 44 / 0.04), 0 8px 24px -8px rgb(92 44 44 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(92 44 44 / 0.05), 0 22px 44px -16px rgb(92 44 44 / 0.25);
+  /* small sizes run one step larger: bold serif needs more room than the old sans */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: calc(1.25 / 0.875);
+  --text-sm: 1rem;
+  --text-sm--line-height: calc(1.5 / 1);
+  --text-base: 1.125rem;
+  --text-base--line-height: calc(1.75 / 1.125);
+  --text-lg: 1.25rem;
+  --text-lg--line-height: calc(1.75 / 1.25);
+
+  /* all text is serif bold: every lighter weight utility resolves to 700 */
+  --font-weight-thin: 700;
+  --font-weight-extralight: 700;
+  --font-weight-light: 700;
+  --font-weight-normal: 700;
+  --font-weight-medium: 700;
+  --font-weight-semibold: 700;
+
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -8px rgb(0 0 0 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 22px 44px -16px rgb(0 0 0 / 0.25);
 
   --animate-marquee: marquee 38s linear infinite;
   @keyframes marquee {
@@ -53,11 +71,11 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-cream font-sans text-ink antialiased;
+    @apply bg-cream font-serif font-bold text-ink antialiased;
     font-feature-settings: 'ss01';
   }
   h1, h2, h3, h4 {
-    @apply font-serif text-maroon;
+    @apply font-serif font-bold text-maroon;
     letter-spacing: -0.01em;
   }
   ::selection {
@@ -75,7 +93,7 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
   }
   .eyebrow {
-    @apply text-[11px] font-medium tracking-[0.28em] text-saffron-deep uppercase;
+    @apply text-[13px] font-medium tracking-[0.28em] text-saffron-deep uppercase;
   }
   .brand-gu {
     font-family: var(--font-gujarati);
@@ -85,7 +103,7 @@
     @apply rounded-3xl bg-white/70 shadow-soft ring-1 ring-line/70;
   }
   .input {
-    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-[15px] text-ink placeholder:text-muted/60 transition outline-none focus:border-saffron focus:ring-4 focus:ring-saffron/15;
+    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-[17px] text-ink placeholder:text-muted/60 transition outline-none focus:border-saffron focus:ring-4 focus:ring-saffron/15;
   }
   .label {
     @apply mb-1.5 block text-xs font-medium tracking-wide text-muted;
@@ -98,7 +116,7 @@
     background-size: 100% 1px;
   }
   .grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .17 0 0 0 0 .17 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   /* light sweeping across a button on hover */
   .btn-shine {
@@ -122,7 +140,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgb(232 168 124 / 0.2), transparent 65%);
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgb(0 0 0 / 0.06), transparent 65%);
     opacity: 0;
     transition: opacity 0.5s ease;
     pointer-events: none;

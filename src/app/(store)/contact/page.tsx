@@ -4,7 +4,7 @@ import Contact from '@/views/Contact';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Contact Us',
-  description: 'Questions about an order, bulk gifting or wedding favours? Reach Mother Hand મુખવાસ on WhatsApp, email or our contact form.',
+  description: 'Questions about an order, bulk gifting or wedding favours? Reach Mother Hand on WhatsApp, email or our contact form.',
   path: '/contact',
 });
 

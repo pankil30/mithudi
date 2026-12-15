@@ -1,5 +1,5 @@
 /**
- * Shared catalogue for Mother Hand મુખવાસ.
+ * Shared catalogue for Mother Hand.
  *
  * Single source of truth for the launch range: the API seeds PostgreSQL from it, and the
  * storefront uses it as an offline fallback so the site still browses when the API is down.

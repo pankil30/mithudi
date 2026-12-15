@@ -95,7 +95,7 @@ function Accordion({ title, children, defaultOpen }: { title: string; children: 
       <AnimatePresence initial={false}>
         {open && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35 }} className="overflow-hidden">
-            <div className="pb-6 text-[15px] leading-relaxed text-muted">{children}</div>
+            <div className="pb-6 text-[17px] leading-relaxed text-muted">{children}</div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -188,7 +188,7 @@ function ReviewsSection({ product }: { product: P }) {
               <p className="mt-3 text-sm text-muted">
                 <span className="font-medium text-maroon">{r.name}</span>
                 {r.city && ` · ${r.city}`}
-                {r.verified && <span className="ml-2 rounded-full bg-leaf/15 px-2 py-0.5 text-[11px] text-leaf-deep">Verified buyer</span>}
+                {r.verified && <span className="ml-2 rounded-full bg-leaf/15 px-2 py-0.5 text-[13px] text-leaf-deep">Verified buyer</span>}
               </p>
             </article>
           ))}
@@ -279,9 +279,9 @@ export default function Product({ slug }: { slug: string }) {
 
         <div>
           <div className="flex flex-wrap gap-2">
-            {product.isBestSeller && <span className="rounded-full bg-gold/20 px-3 py-1 text-[10px] tracking-[0.16em] text-maroon uppercase">Bestseller</span>}
-            {product.isNew && <span className="rounded-full bg-leaf/20 px-3 py-1 text-[10px] tracking-[0.16em] text-leaf-deep uppercase">New</span>}
-            <span className="rounded-full bg-sand px-3 py-1 text-[10px] tracking-[0.16em] text-maroon uppercase">Supari-free</span>
+            {product.isBestSeller && <span className="rounded-full bg-gold/20 px-3 py-1 text-[12px] tracking-[0.16em] text-maroon uppercase">Bestseller</span>}
+            {product.isNew && <span className="rounded-full bg-leaf/20 px-3 py-1 text-[12px] tracking-[0.16em] text-leaf-deep uppercase">New</span>}
+            <span className="rounded-full bg-sand px-3 py-1 text-[12px] tracking-[0.16em] text-maroon uppercase">Supari-free</span>
           </div>
           <h1 className="mt-4 text-5xl leading-[1.02] font-medium sm:text-6xl">{product.name}</h1>
           <a href="#reviews" className="mt-3 inline-flex items-center gap-2 text-sm text-muted hover:text-maroon">
@@ -315,7 +315,7 @@ export default function Product({ slug }: { slug: string }) {
                   >
                     <span className="block font-medium text-maroon">{v.label}</span>
                     <span className="text-sm text-muted">{v.inStock ? formatINR(v.price) : 'Sold out'}</span>
-                    {v.mrp > v.price && v.inStock && <span className="absolute top-2 right-2.5 text-[10px] font-medium text-leaf-deep">-{Math.round(((v.mrp - v.price) / v.mrp) * 100)}%</span>}
+                    {v.mrp > v.price && v.inStock && <span className="absolute top-2 right-2.5 text-[12px] font-medium text-leaf-deep">-{Math.round(((v.mrp - v.price) / v.mrp) * 100)}%</span>}
                   </button>
                 );
               })}

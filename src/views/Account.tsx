@@ -195,7 +195,7 @@ function Addresses() {
       <div className="grid gap-4 sm:grid-cols-2">
         {data.map((a) => (
           <div key={a.id} className="card relative p-5 text-sm">
-            {a.isDefault && <span className="absolute top-4 right-4 rounded-full bg-gold/20 px-2 py-0.5 text-[10px] text-maroon uppercase">Default</span>}
+            {a.isDefault && <span className="absolute top-4 right-4 rounded-full bg-gold/20 px-2 py-0.5 text-[12px] text-maroon uppercase">Default</span>}
             <p className="font-medium text-maroon">{a.name}</p>
             <p className="mt-1 text-muted">
               {a.line1}

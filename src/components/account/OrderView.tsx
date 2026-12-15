@@ -30,7 +30,7 @@ export const STATUS_LABEL: Record<OrderStatus, string> = {
 export function StatusPill({ status }: { status: OrderStatus }) {
   const tone =
     status === 'DELIVERED' ? 'bg-leaf/20 text-leaf-deep' : status === 'CANCELLED' ? 'bg-red-100 text-red-700' : status === 'PENDING' ? 'bg-saffron/20 text-maroon' : 'bg-gold/20 text-maroon';
-  return <span className={cn('rounded-full px-3 py-1 text-[11px] font-medium tracking-wide uppercase', tone)}>{STATUS_LABEL[status]}</span>;
+  return <span className={cn('rounded-full px-3 py-1 text-[13px] font-medium tracking-wide uppercase', tone)}>{STATUS_LABEL[status]}</span>;
 }
 
 export function OrderTimeline({ order }: { order: Order }) {

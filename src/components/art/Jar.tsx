@@ -92,11 +92,11 @@ function Label({ art, name, g }: { art: JarArt; name: string; g: Geometry }) {
       <text x={cx} y={y + h * 0.42} textAnchor="middle" fontFamily="Rasa, 'Noto Serif Gujarati', serif" fontWeight="700" fontSize="17" fill={art.labelInk}>
         Mother Hand
       </text>
-      <text x={cx} y={y + h * 0.58} textAnchor="middle" fontFamily="Rasa, 'Noto Serif Gujarati', serif" fontWeight="500" fontSize="8.5" fill={art.labelInk} opacity="0.85">
+      <text x={cx} y={y + h * 0.58} textAnchor="middle" fontFamily="Rasa, 'Noto Serif Gujarati', serif" fontWeight="700" fontSize="8.5" fill={art.labelInk} opacity="0.85">
         મુખવાસ
       </text>
       <line x1={cx - 12} x2={cx + 12} y1={y + h * 0.66} y2={y + h * 0.66} stroke="#C9A66B" strokeWidth="0.7" />
-      <text x={cx} y={y + h * 0.8} textAnchor="middle" fontFamily="Outfit, sans-serif" fontWeight="500" fontSize={short.length > 14 ? 5 : 5.8} letterSpacing="1.3" fill={art.labelInk}>
+      <text x={cx} y={y + h * 0.8} textAnchor="middle" fontFamily="Rasa, serif" fontWeight="700" fontSize={short.length > 14 ? 5 : 5.8} letterSpacing="1.3" fill={art.labelInk}>
         {short}
       </text>
     </g>
@@ -234,7 +234,7 @@ function GiftBox({ art, name, seed, uid }: { art: JarArt; name: string; seed: st
       <text x="58" y="191" textAnchor="middle" fontFamily="Rasa, serif" fontWeight="700" fontSize="15" fill={art.labelInk}>
         Mother Hand
       </text>
-      <text x="142" y="190" textAnchor="middle" fontFamily="Outfit, sans-serif" fontSize="5.6" letterSpacing="1.2" fill={art.labelInk}>
+      <text x="142" y="190" textAnchor="middle" fontFamily="Rasa, serif" fontWeight="700" fontSize="5.6" letterSpacing="1.2" fill={art.labelInk}>
         {labelName(name).toUpperCase()}
       </text>
     </g>

@@ -69,21 +69,21 @@ export function Collections() {
           return (
             <Reveal key={c.slug} delay={i * 0.08} className={cn(c.span, big && 'col-span-2 row-span-2')}>
               <Tilt max={big ? 3 : 6} className="h-full rounded-[28px]">
-              <Link href={`/shop?category=${c.slug}`} className="group relative block h-full overflow-hidden rounded-[28px] shadow-soft ring-1 ring-line/60">
-                <div className="absolute inset-0 transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]">
-                  <ProductScene art={p.art} name={p.name} seed={`${p.slug}-collection`} className="h-full w-full" />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep/75 via-maroon-deep/5 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-6">
-                  <div>
-                    <h3 className={cn('font-serif leading-none font-medium text-cream', big ? 'text-4xl sm:text-5xl' : 'text-2xl sm:text-3xl')}>{c.name}</h3>
-                    <p className="mt-1.5 text-xs text-cream/80 sm:text-sm">{c.line}</p>
+                <Link href={`/shop?category=${c.slug}`} className="group relative block h-full overflow-hidden rounded-[28px] shadow-soft ring-1 ring-line/60">
+                  <div className="absolute inset-0 transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]">
+                    <ProductScene art={p.art} name={p.name} seed={`${p.slug}-collection`} className="h-full w-full" />
                   </div>
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cream/90 text-maroon transition-all duration-500 group-hover:bg-gold group-hover:text-maroon-deep">
-                    <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-                  </span>
-                </div>
-              </Link>
+                  <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep/75 via-maroon-deep/5 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-6">
+                    <div>
+                      <h3 className={cn('font-serif leading-none font-medium text-cream', big ? 'text-4xl sm:text-5xl' : 'text-2xl sm:text-3xl')}>{c.name}</h3>
+                      <p className="mt-1.5 text-xs text-cream/80 sm:text-sm">{c.line}</p>
+                    </div>
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cream/90 text-maroon transition-all duration-500 group-hover:bg-gold group-hover:text-maroon-deep">
+                      <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+                </Link>
               </Tilt>
             </Reveal>
           );
@@ -137,14 +137,14 @@ export function StoryTeaser() {
           <SplitText text="From Ba’s brass dani to your dining table" />
         </h2>
         <Ornament className="mt-5" />
-        <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-muted sm:text-base">
+        <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-muted sm:text-base">
           <p>
             It began in a sunlit Ahmedabad kitchen, where fennel was roasted in a heavy iron kadai until the whole house smelled of it. Every guest left with a spoonful of mukhvas — and usually a little
             steel dabba to take home.
           </p>
           <p>
             <span className="brand-gu font-semibold text-maroon" lang="gu">
-              Mother Hand મુખવાસ
+              Mother Hand
             </span>{' '}
             keeps those recipes exactly as they were — small batches, honest ingredients, no shortcuts — and packs them in glass jars as beautiful as the ritual deserves.
           </p>
@@ -186,7 +186,7 @@ export function Ritual() {
       <FloatingSpices seed="ritual" count={16} tone="gold" />
       <div className="container-x relative">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-[11px] font-medium tracking-[0.28em] text-gold uppercase">The Mithudi way</p>
+          <p className="text-[13px] font-medium tracking-[0.28em] text-gold uppercase">The Mithudi way</p>
           <h2 className="mt-3 text-4xl leading-[1.05] font-medium text-cream sm:text-5xl">
             <SplitText text="Made slowly, the way it should be" />
           </h2>
@@ -219,11 +219,11 @@ export function GiftingBanner() {
   const hamper = art('festive-brass-hamper');
   return (
     <section className="container-x py-20 sm:py-28">
-      <Reveal className="relative grid items-center overflow-hidden rounded-[40px] bg-gradient-to-br from-[#F3E2D0] via-cream-deep to-[#EFD9C8] ring-1 ring-line lg:grid-cols-2">
+      <Reveal className="relative grid items-center overflow-hidden rounded-[40px] bg-gradient-to-br from-sand via-cream-deep to-sand ring-1 ring-line lg:grid-cols-2">
         <div className="relative z-10 p-8 sm:p-14">
           <p className="eyebrow">Weddings · Diwali · Corporate</p>
           <h2 className="mt-3 text-4xl leading-[1.05] font-medium sm:text-5xl">Gifts that end every celebration sweetly</h2>
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">
+          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-muted">
             Keepsake boxes, brass hampers and mini jars with custom tags — packed by hand, delivered across India. Special pricing from 25 boxes.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -386,7 +386,7 @@ export function PostCard({ post }: { post: (typeof posts)[number] }) {
           <TableScene jars={[{ art: p.art, name: p.name, seed: `${post.slug}-cover` }]} width={1100} height={760} xStart={0.5} tableRatio={0.66} jarScale={0.78} className="h-full w-full" />
         </div>
       </div>
-      <p className="mt-5 text-[11px] tracking-[0.2em] text-saffron-deep uppercase">
+      <p className="mt-5 text-[13px] tracking-[0.2em] text-saffron-deep uppercase">
         {post.category} · {formatDate(post.date)}
       </p>
       <h3 className="mt-2 font-serif text-2xl leading-snug text-maroon transition group-hover:text-saffron-deep">{post.title}</h3>

@@ -93,7 +93,7 @@ function CouponBoxInner({ subtotal }: { subtotal: number }) {
               key={o.code}
               type="button"
               onClick={() => apply(o.code)}
-              className="shrink-0 rounded-xl border border-dashed border-gold bg-gold/5 px-3 py-2 text-left text-[11px] leading-snug text-maroon transition hover:bg-gold/15"
+              className="shrink-0 rounded-xl border border-dashed border-gold bg-gold/5 px-3 py-2 text-left text-[13px] leading-snug text-maroon transition hover:bg-gold/15"
             >
               <strong className="tracking-wider">{o.code}</strong>
               <span className="block text-muted">{o.description}</span>

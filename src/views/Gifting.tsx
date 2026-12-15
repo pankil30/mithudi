@@ -71,7 +71,7 @@ export default function Gifting() {
             <p className="eyebrow">Wedding · Festive · Corporate gifting</p>
             <h1 className="mt-4 text-5xl leading-[1.02] font-medium sm:text-7xl">Gifts that end every celebration sweetly</h1>
             <Ornament className="mt-6" />
-            <p className="mt-6 text-[15px] leading-relaxed text-muted sm:text-lg">From 25 keepsake boxes to 2,000 wedding favours — handpacked, custom-tagged and delivered across India.</p>
+            <p className="mt-6 text-[17px] leading-relaxed text-muted sm:text-lg">From 25 keepsake boxes to 2,000 wedding favours — handpacked, custom-tagged and delivered across India.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="#enquire" size="lg" onClick={(e) => { e.preventDefault(); document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' }); }}>
                 Request a quote

@@ -36,7 +36,7 @@ export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string;
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.8, ease }}
-            className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-muted sm:text-lg"
+            className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-muted sm:text-lg"
           >
             {intro}
           </motion.p>

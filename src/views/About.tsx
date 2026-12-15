@@ -71,7 +71,7 @@ export default function About() {
               <h2 className="mt-3 text-4xl leading-[1.05] font-medium sm:text-5xl">
                 <SplitText text={c.title} />
               </h2>
-              <p className="mt-6 text-[15px] leading-relaxed text-muted sm:text-lg">{c.text}</p>
+              <p className="mt-6 text-[17px] leading-relaxed text-muted sm:text-lg">{c.text}</p>
             </Reveal>
           </section>
         ))}
@@ -80,7 +80,7 @@ export default function About() {
       <section className="bg-maroon py-20 text-cream sm:py-28">
         <div className="container-x">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="text-[11px] tracking-[0.28em] text-gold uppercase">What we promise</p>
+            <p className="text-[13px] tracking-[0.28em] text-gold uppercase">What we promise</p>
             <h2 className="mt-3 text-4xl text-cream sm:text-5xl">Four things we will never compromise on</h2>
           </Reveal>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

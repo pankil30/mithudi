@@ -4,7 +4,7 @@ import Gifting from '@/views/Gifting';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Wedding & Bulk Gifting',
-  description: 'Mukhvas wedding favours, Diwali hampers and corporate gift boxes with custom tags. Pan-India delivery from Mother Hand મુખવાસ.',
+  description: 'Mukhvas wedding favours, Diwali hampers and corporate gift boxes with custom tags. Pan-India delivery from Mother Hand.',
   path: '/gifting',
 });
 

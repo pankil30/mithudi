@@ -11,7 +11,7 @@ export function FreeShippingProgress({ subtotal }: { subtotal: number }) {
   const pct = Math.min(100, (subtotal / target) * 100);
   return (
     <div className="rounded-2xl bg-white/70 p-3.5 ring-1 ring-line">
-      <p className="flex items-center gap-2 text-[13px] text-maroon">
+      <p className="flex items-center gap-2 text-[15px] text-maroon">
         <Truck className="h-4 w-4 text-leaf-deep" />
         {remaining > 0 ? (
           <span>

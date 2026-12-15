@@ -35,7 +35,7 @@ export default async function ProductPage({ params }: Props) {
           name: product.name,
           description: product.description,
           image: product.images.length ? product.images : undefined,
-          brand: { '@type': 'Brand', name: 'Mother Hand મુખવાસ' },
+          brand: { '@type': 'Brand', name: 'Mother Hand' },
           aggregateRating: { '@type': 'AggregateRating', ratingValue: product.rating, reviewCount: product.reviewCount },
           offers: product.variants.map((v) => ({
             '@type': 'Offer',

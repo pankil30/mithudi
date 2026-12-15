@@ -236,7 +236,7 @@ export default function Checkout() {
                     <li key={l.sku} className="flex items-center gap-3">
                       <div className="relative">
                         <LineThumb line={l} className="h-16 w-14" />
-                        <span className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-maroon px-1 text-[10px] text-cream">{l.quantity}</span>
+                        <span className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-maroon px-1 text-[12px] text-cream">{l.quantity}</span>
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="truncate font-serif text-lg leading-tight text-maroon">{l.name}</p>
@@ -274,7 +274,7 @@ export default function Checkout() {
                 <Button size="lg" className="w-full" loading={busy}>
                   <Lock className="h-4 w-4" /> Place order
                 </Button>
-                <p className="text-center text-[11px] text-muted">By placing your order you agree to our terms & privacy policy.</p>
+                <p className="text-center text-[13px] text-muted">By placing your order you agree to our terms & privacy policy.</p>
               </div>
             </aside>
           </form>

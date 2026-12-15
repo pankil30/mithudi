@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://mithudi.in"
 ).replace(/\/$/, "");
-export const BRAND = "Mother Hand મુખવાસ";
+export const BRAND = "Mother Hand";
 export const DEFAULT_TITLE = `${BRAND} — Handcrafted Gujarati Mukhvas`;
 export const DEFAULT_DESCRIPTION =
   "Small-batch, supari-free Gujarati mukhvas in beautiful glass jars. Digestive blends, sweet paan mixes and luxury gift boxes, made the traditional way.";

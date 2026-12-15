@@ -61,7 +61,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
         {children}
         <Toaster
           position="top-center"
-          toastOptions={{ style: { background: '#FDF8F3', color: '#5C2C2C', border: '1px solid #EADCCD', borderRadius: 18, fontFamily: 'Outfit, sans-serif' } }}
+          toastOptions={{ style: { background: '#ffffff', color: '#111111', border: '1px solid #e5e5e5', borderRadius: 18, fontFamily: "Rasa, 'Times New Roman', serif", fontWeight: 700 } }}
         />
       </MotionConfig>
     </QueryClientProvider>

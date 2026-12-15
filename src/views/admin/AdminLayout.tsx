@@ -63,11 +63,11 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     );
 
   return (
-    <div className="min-h-dvh bg-[#FAF4EE] lg:grid lg:grid-cols-[240px_1fr]">
+    <div className="min-h-dvh bg-cream-deep lg:grid lg:grid-cols-[240px_1fr]">
       <aside className="sticky top-0 z-30 flex items-center gap-2 border-b border-line bg-cream px-4 py-3 lg:h-dvh lg:flex-col lg:items-stretch lg:border-r lg:border-b-0 lg:px-4 lg:py-6">
         <Link href="/admin" className="hidden px-2 lg:block">
           <Logo compact />
-          <span className="mt-1 block pl-11 text-[10px] tracking-[0.25em] text-muted uppercase">Admin</span>
+          <span className="mt-1 block pl-11 text-[12px] tracking-[0.25em] text-muted uppercase">Admin</span>
         </Link>
         <nav className="no-scrollbar flex flex-1 gap-1 overflow-x-auto lg:mt-8 lg:flex-col" aria-label="Admin">
           {NAV.map(({ to, label, icon: Icon, end }) => (

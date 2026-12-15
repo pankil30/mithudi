@@ -54,7 +54,7 @@ export function JournalPost({ slug }: { slug: string }) {
         {post.body.slice(1).map((b) => (
           <section key={b.heading} className="mt-10">
             {b.heading && <h2 className="text-3xl font-medium">{b.heading}</h2>}
-            <p className="mt-3 text-[17px] leading-[1.8] text-ink/80">{b.text}</p>
+            <p className="mt-3 text-[19px] leading-[1.8] text-ink/80">{b.text}</p>
           </section>
         ))}
         <div className="mt-14 rounded-[28px] bg-cream-deep p-8 text-center">

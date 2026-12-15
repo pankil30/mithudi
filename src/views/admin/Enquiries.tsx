@@ -51,7 +51,7 @@ export default function AdminEnquiries() {
           <li key={e.id} className={cn('card p-5', e.handled && 'opacity-60')}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <span className="rounded-full bg-sand px-2.5 py-0.5 text-[10px] tracking-wider text-maroon uppercase">{e.type}</span>
+                <span className="rounded-full bg-sand px-2.5 py-0.5 text-[12px] tracking-wider text-maroon uppercase">{e.type}</span>
                 <p className="mt-2 font-medium text-maroon">{e.name || e.email}</p>
                 <p className="text-xs text-muted">
                   {[e.email, e.phone].filter(Boolean).map((x) => x).join(' · ')} · {formatDate(e.createdAt)}

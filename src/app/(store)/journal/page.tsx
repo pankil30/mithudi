@@ -4,7 +4,7 @@ import { JournalIndex } from '@/views/Journal';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Journal',
-  description: 'Mukhvas tips, after-meal rituals and gifting guides from the Mother Hand મુખવાસ kitchen.',
+  description: 'Mukhvas tips, after-meal rituals and gifting guides from the Mother Hand kitchen.',
   path: '/journal',
 });
 

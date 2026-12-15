@@ -14,16 +14,16 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: 'btn-shine bg-maroon text-cream shadow-soft hover:bg-maroon-deep hover:shadow-lift',
-  gold: 'btn-shine bg-gold text-maroon-deep shadow-soft hover:bg-[#bf9a5c] hover:shadow-lift',
+  gold: 'btn-shine bg-gold text-maroon-deep shadow-soft hover:bg-[#8f8f8f] hover:shadow-lift',
   outline: 'border border-maroon/25 text-maroon hover:border-maroon hover:bg-maroon hover:text-cream',
   ghost: 'text-maroon hover:bg-maroon/5',
   light: 'bg-cream text-maroon hover:bg-white shadow-soft',
 };
 
 const sizes: Record<Size, string> = {
-  sm: 'h-9 px-4 text-[13px]',
+  sm: 'h-9 px-4 text-[15px]',
   md: 'h-11 px-6 text-sm',
-  lg: 'h-13 px-8 text-[15px] py-3.5',
+  lg: 'h-13 px-8 text-[17px] py-3.5',
 };
 
 export function buttonClass(variant: Variant = 'primary', size: Size = 'md', className?: string) {

@@ -43,7 +43,7 @@ export function SectionHeading({
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h2 className="mt-3 text-4xl leading-[1.05] font-medium sm:text-5xl">{typeof title === 'string' ? <SplitText text={title} /> : title}</h2>
       <Ornament className={cn('mt-5', align === 'center' ? 'mx-auto' : '')} />
-      {intro && <p className="mt-5 text-[15px] leading-relaxed text-muted sm:text-base">{intro}</p>}
+      {intro && <p className="mt-5 text-[17px] leading-relaxed text-muted sm:text-base">{intro}</p>}
     </Reveal>
   );
 }

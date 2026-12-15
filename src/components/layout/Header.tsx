@@ -23,7 +23,7 @@ function IconButton({ label, children, onClick, to, badge }: { label: string; ch
           key={badge}
           initial={{ scale: 0.4 }}
           animate={{ scale: 1 }}
-          className="absolute -top-0.5 -right-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-saffron px-1 text-[10px] font-semibold text-maroon-deep"
+          className="absolute -top-0.5 -right-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-saffron px-1 text-[12px] font-semibold text-maroon-deep"
         >
           {badge}
         </motion.span>
@@ -130,7 +130,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
             <li key={c.slug}>
               <Link href={`/shop?category=${c.slug}`} onClick={onClose} className="block rounded-2xl bg-white/70 px-3 py-3 ring-1 ring-line">
                 <span className="block font-serif text-lg text-maroon">{c.name}</span>
-                <span className="text-[11px] text-muted">{c.note}</span>
+                <span className="text-[13px] text-muted">{c.note}</span>
               </Link>
             </li>
           ))}
@@ -197,11 +197,11 @@ export function Header() {
             </IconButton>
           </div>
 
-          <Link href="/" aria-label="Mother Hand મુખવાસ home" className="shrink-0">
+          <Link href="/" aria-label="Mother Hand home" className="shrink-0">
             <Logo compact={scrolled} />
           </Link>
 
-          <nav className="hidden items-center gap-7 text-[13px] font-medium tracking-wide text-maroon lg:flex" aria-label="Main">
+          <nav className="hidden items-center gap-7 text-base font-medium tracking-normal text-maroon lg:flex" aria-label="Main">
             <button
               type="button"
               className="flex items-center gap-1 py-6 transition hover:text-saffron-deep"
@@ -259,7 +259,7 @@ export function Header() {
                   <Link key={c.slug} href={`/shop?category=${c.slug}`} onClick={() => setMega(false)} className="group rounded-3xl p-5 transition hover:bg-white">
                     <span className="block font-serif text-2xl text-maroon group-hover:text-saffron-deep">{c.name}</span>
                     <span className="mt-1 block text-xs text-muted">{c.note}</span>
-                    <span className="mt-4 inline-block text-[11px] tracking-[0.2em] text-saffron-deep uppercase">Explore →</span>
+                    <span className="mt-4 inline-block text-[13px] tracking-[0.2em] text-saffron-deep uppercase">Explore →</span>
                   </Link>
                 ))}
               </div>

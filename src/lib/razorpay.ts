@@ -48,11 +48,11 @@ export async function openRazorpay(
       amount: p.amount,
       currency: p.currency,
       order_id: p.razorpayOrderId,
-      name: "Mother Hand મુખવાસ",
+      name: "Mother Hand",
       description: `Order ${orderNumber}`,
       prefill: { name: p.name, email: p.email, contact: p.phone },
       notes: { orderNumber },
-      theme: { color: "#5C2C2C" },
+      theme: { color: "#111111" },
       handler: (r: RazorpaySuccess) => resolve(r),
       modal: { ondismiss: () => resolve(null), confirm_close: true },
     });

@@ -44,7 +44,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
         {badge && (
           <span
             className={cn(
-              'absolute top-4 left-4 rounded-full px-3 py-1 text-[10px] font-medium tracking-[0.16em] uppercase backdrop-blur',
+              'absolute top-4 left-4 rounded-full px-3 py-1 text-[12px] font-medium tracking-[0.16em] uppercase backdrop-blur',
               badge === 'Sold out' ? 'bg-ink/70 text-cream' : badge === 'New' ? 'bg-leaf/90 text-white' : 'bg-cream/90 text-maroon',
             )}
           >
@@ -63,7 +63,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
         <Link href={`/product/${product.slug}`} className="mt-1.5">
           <h3 className="font-serif text-[22px] leading-tight font-medium text-maroon transition group-hover:text-saffron-deep">{product.name}</h3>
         </Link>
-        <p className="mt-1 line-clamp-1 text-[13px] text-muted">{product.tagline}</p>
+        <p className="mt-1 line-clamp-1 text-[15px] text-muted">{product.tagline}</p>
 
         {product.variants.length > 1 && (
           <div className="mt-3 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Size">
@@ -75,7 +75,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
                 aria-checked={v.sku === variant.sku}
                 onClick={() => setSku(v.sku)}
                 className={cn(
-                  'rounded-full border px-2.5 py-1 text-[11px] transition',
+                  'rounded-full border px-2.5 py-1 text-[13px] transition',
                   v.sku === variant.sku ? 'border-maroon bg-maroon text-cream' : 'border-line text-muted hover:border-maroon/40',
                   !v.inStock && 'line-through opacity-50',
                 )}
@@ -96,7 +96,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
               add(product, variant);
               toast.success(`${product.name} (${variant.label}) added to your bag`);
             }}
-            className="btn-shine relative inline-flex h-10 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-maroon px-4 text-[13px] font-medium text-cream shadow-soft transition hover:bg-maroon-deep hover:shadow-lift active:scale-95 disabled:bg-muted/40 sm:w-auto"
+            className="btn-shine relative inline-flex h-10 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-maroon px-4 text-[15px] font-medium text-cream shadow-soft transition hover:bg-maroon-deep hover:shadow-lift active:scale-95 disabled:bg-muted/40 sm:w-auto"
           >
             <ShoppingBag className="h-4 w-4" />
             {variant.inStock ? 'Add to Cart' : 'Sold out'}
